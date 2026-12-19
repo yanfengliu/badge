@@ -62,9 +62,9 @@ Before commit, stage the exact unit, then run `node scripts/check-staged-secrets
 
 ## Session start
 
-Read `docs/policies/local-rules.md` and the section maps at the top of `docs/design/product-spec.md` and `docs/architecture/ARCHITECTURE.md` before changing product behavior, then only the sections the work needs.
+Read `docs/policies/local-rules.md` and the section map at the top of `docs/design/product-spec.md` before changing product behavior, then only the sections the work needs.
 
-Read the rest when the work reaches it, each long one from the section map at its top: `docs/design/vision.md` before changing what the product is for or its scope, `docs/design/visual-direction.md` for any visual change, `docs/design/art-style-catalogue.md` for catalogue art, `docs/design/roadmap.md` for phase order and exit criteria, and the newest entries at the top of `docs/devlog/summary.md` for recent history. `docs/README.md` names the doc that owns each kind of decision.
+Read the rest when the work reaches it, each long one from the section map at its top: `docs/design/vision.md` before changing what the product is for or its scope, `docs/design/visual-direction.md` for any visual change, and `docs/design/art-style-catalogue.md` for catalogue art. `docs/README.md` names the doc that owns each kind of decision.
 
 ## Invariants & boundaries
 
@@ -77,11 +77,9 @@ Read the rest when the work reaches it, each long one from the section map at it
 - Keep camera orbit, zoom, and light position out of durable badge data unless a later decision adds saved showcase poses. Never persist renderer objects, GPU handles, or engine-specific scene graphs.
 - Badge art generation, upload processing, candidate selection, and appearance construction exist only in Badge Studio. The archive consumes validated published packs and never calls an art provider or exposes unresolved art; runtime saying proposals remain separate and never overwrite accepted or user-authored text without explicit action.
 - Computed achievements derive deterministically from individual activations. Persistence, migration, and restore work is data-loss-sensitive and receives high-risk review.
-- Product changes start with contract tests. Files should stay under 500 lines and must stay under 1000 lines.
+- Product changes start with contract tests.
 
 ## Conventions
 
-- Product direction lives in `docs/design/`; structural changes update `docs/architecture/ARCHITECTURE.md` and append to `docs/architecture/drift-log.md`; non-obvious tradeoffs append to `docs/architecture/decisions.md` and are superseded, never erased.
-- Devlog history lives in `docs/devlog/summary.md` plus dated files under `docs/devlog/detailed/`; lessons and evidence follow the fleet templates in `docs/learning/`.
+- Product direction lives in `docs/design/`; module dependency boundaries are enforced by `npm run check:boundaries`.
 - Visual work includes separate evidence for the archive gallery and Badge Studio, Studio upload/reprocess and candidate selection, 3D front/edge/back views, multiple light positions and zoom levels, activation ceremony, GPU fallback, reduced-motion behavior, wide and compact desktop, phone portrait down to `320px`, and short landscape.
-- Keep application modules aligned with the dependency direction documented in `docs/architecture/ARCHITECTURE.md`; domain and application logic remain independent of React, persistence, file APIs, and model providers.

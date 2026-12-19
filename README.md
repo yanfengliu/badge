@@ -49,7 +49,5 @@ This is a foundation slice rather than the complete roadmap: live Studio art-pro
 - [Product vision](docs/design/vision.md)
 - [Product specification](docs/design/product-spec.md)
 - [Selected visual direction](docs/design/visual-direction.md)
-- [Target architecture](docs/architecture/ARCHITECTURE.md)
-- [Roadmap](docs/design/roadmap.md)
 
 Implementation work must begin with [AGENTS.md](AGENTS.md) and the linked local policy.
