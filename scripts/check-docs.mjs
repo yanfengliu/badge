@@ -149,14 +149,14 @@ const fleetPath = path.resolve(root, "../fleet/FLEET.md");
 
 if (await pathExists(fleetPath)) {
   const fleetText = normalizeNewlines(await readFile(fleetPath, "utf8"));
-  const fleetMatch = fleetText.match(/^## Fleet constitution\n[\s\S]*?(?=\n## Repo file shape)/m);
+  const fleetMatch = fleetText.match(/(?:^|\n)(## Fleet constitution\n[\s\S]*?)(?=\n## |$)/);
   const agentsMatch = agentsText.match(
     /<!-- FLEET-CANON:BEGIN[^\n]*-->\n([\s\S]*?)\n<!-- FLEET-CANON:END -->/,
   );
 
   if (!fleetMatch || !agentsMatch) {
     failures.push("AGENTS.md: could not locate comparable fleet constitution blocks");
-  } else if (fleetMatch[0].trim() !== agentsMatch[1].trim()) {
+  } else if (fleetMatch[1].trim() !== agentsMatch[1].trim()) {
     failures.push("AGENTS.md: seeded fleet constitution differs from ../fleet/FLEET.md");
   }
 } else {

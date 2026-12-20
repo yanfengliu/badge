@@ -6,6 +6,4 @@ This file is not read at session start. Come here from a rule.
 
 An entry is deleted together with its rule in the commit that lands its gate; the mutation proving that gate is recorded in [gate-proofs.md](gate-proofs.md).
 
-## Entries
-
 _(none — the queue is empty)_
